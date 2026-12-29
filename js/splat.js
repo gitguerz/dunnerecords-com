@@ -3,15 +3,17 @@
    - Anisotropic 3D-projected Gaussian splats in the emblem's exact palette
      (brushed gold, luminous cyan, electric neural indigo) over pure #000000
    - Smooth pointer & device-orientation parallax + subtle click pulse
-   - Respects prefers-reduced-motion
+   - Respects prefers-reduced-motion (including live OS toggle)
    ========================================================================== */
 
 (() => {
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let prefersReducedMotion = reducedMotionQuery.matches;
   const splatCanvas = document.getElementById('splat-canvas');
   if (!splatCanvas) return;
 
   const sctx = splatCanvas.getContext('2d');
+  if (!sctx) return;
   const emblemStage = document.getElementById('emblem-stage');
 
   const SPLAT_COUNT = prefersReducedMotion ? 75 : 280;
@@ -190,8 +192,13 @@
 
   let lastAppliedX = null;
   let lastAppliedY = null;
+  let rafId = null;
 
   function renderLoop(now) {
+    if (prefersReducedMotion) {
+      rafId = null;
+      return;
+    }
     const t = now * 0.00038;
 
     motion.x += (motion.targetX - motion.x) * 0.075;
@@ -199,7 +206,6 @@
     motion.energy *= 0.935;
 
     if (
-      !prefersReducedMotion &&
       emblemStage &&
       (lastAppliedX === null || Math.abs(motion.x - lastAppliedX) > 0.0005 || Math.abs(motion.y - lastAppliedY) > 0.0005)
     ) {
@@ -213,12 +219,37 @@
     }
 
     drawSplatFrame(t);
-    requestAnimationFrame(renderLoop);
+    rafId = requestAnimationFrame(renderLoop);
+  }
+
+  function handleReducedMotionChange(e) {
+    prefersReducedMotion = e.matches;
+    if (prefersReducedMotion) {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      motion.targetX = 0;
+      motion.targetY = 0;
+      motion.x = 0;
+      motion.y = 0;
+      motion.energy = 0;
+      lastAppliedX = null;
+      lastAppliedY = null;
+      if (emblemStage) emblemStage.style.transform = '';
+      drawSplatFrame(0);
+    } else if (rafId === null) {
+      rafId = requestAnimationFrame(renderLoop);
+    }
+  }
+
+  if (typeof reducedMotionQuery.addEventListener === 'function') {
+    reducedMotionQuery.addEventListener('change', handleReducedMotionChange);
   }
 
   if (prefersReducedMotion) {
     drawSplatFrame(0);
   } else {
-    requestAnimationFrame(renderLoop);
+    rafId = requestAnimationFrame(renderLoop);
   }
 })();

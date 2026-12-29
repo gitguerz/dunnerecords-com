@@ -75,7 +75,7 @@ body {
   margin: 0;
   font-family: 'Cinzel', Georgia, serif;
   font-weight: 600;
-  font-size: clamp(1.15rem, 2.3vw, 1.75rem);
+  font-size: clamp(0.88rem, 2.3vw, 1.75rem);
   letter-spacing: 0.14em;
   line-height: 1.2;
   color: var(--white);
@@ -110,7 +110,13 @@ body {
   opacity: 0.9;
 }
 
-/* Transparent PNG lets the 3D Gaussian splatter shine directly through the emblem */
+/* Transparent emblem lets the 3D Gaussian splatter shine directly through */
+.emblem-picture {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
 .emblem-img {
   position: relative;
   width: 100%;
@@ -153,12 +159,17 @@ body {
   padding-left: 0.22em;
   /* Solid exact-sampled gold fallback */
   color: var(--gold);
-  /* Brushed-gold sheen matching the "DUNNE" lettering inside the emblem */
-  background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 52%, var(--gold-deep) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 2px 18px rgba(204, 162, 99, 0.28));
+}
+
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  .launch-date {
+    /* Brushed-gold sheen matching the "DUNNE" lettering inside the emblem */
+    background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 52%, var(--gold-deep) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
 }
 
 @keyframes fade-in {
@@ -180,6 +191,21 @@ body {
   to {
     opacity: 1;
     transform: scale(1);
+  }
+}
+
+@media (max-width: 420px) {
+  .site-url {
+    letter-spacing: 0.06em;
+  }
+}
+
+@media (forced-colors: active) {
+  .launch-date {
+    background: none;
+    -webkit-text-fill-color: CanvasText;
+    color: CanvasText;
+    filter: none;
   }
 }
 

@@ -6,10 +6,16 @@
   <title>www.DunneRecords.com — Coming Soon | 1.1.27</title>
   <meta name="description" content="Dunne Records — Coming soon. 1.1.27.">
   <meta name="theme-color" content="#000000">
+  <!-- DOMAIN CUTOVER: swap dunnerecords.guerz.lol -> www.dunnerecords.com when live -->
+  <link rel="canonical" href="https://dunnerecords.guerz.lol/">
   <meta property="og:title" content="www.DunneRecords.com">
   <meta property="og:description" content="Coming soon — 1.1.27">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="images/dunne-records-logo.png">
+  <meta property="og:url" content="https://dunnerecords.guerz.lol/">
+  <meta property="og:image" content="https://dunnerecords.guerz.lol/images/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,15 +31,18 @@
 
     <figure class="emblem-stage" id="emblem-stage">
       <div class="emblem-aura" aria-hidden="true"></div>
-      <img
-        class="emblem-img"
-        src="images/dunne-records-logo.png"
-        width="1024"
-        height="1024"
-        alt="Dunne Records emblem combining an acoustic waveform, sacred geometry, and neural circuitry"
-        decoding="async"
-        fetchpriority="high"
-      >
+      <picture class="emblem-picture">
+        <source srcset="images/dunne-records-logo.webp" type="image/webp">
+        <img
+          class="emblem-img"
+          src="images/dunne-records-logo.png"
+          width="1024"
+          height="1024"
+          alt="Dunne Records emblem combining an acoustic waveform, sacred geometry, and neural circuitry"
+          decoding="async"
+          fetchpriority="high"
+        >
+      </picture>
     </figure>
 
     <div class="launch-lockup">
